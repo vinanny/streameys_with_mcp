@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StreamEyes</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong>StreamEyes</strong>
+      <span>H.264 码流</span>
+    </div>
+    <label class="file">
+      <input id="file-input" type="file" accept=".264,.h264,.mp4,video/mp4">
+      <span>选择文件</span>
+    </label>
+    <button id="open-file" type="button">打开文件</button>
+    <label class="path">
+      本机路径
+      <input id="path-input" type="text" spellcheck="false" placeholder="C:\...\sample.h264">
+    </label>
+    <button id="open-path" type="button">按路径打开</button>
+  </header>
+
+  <p id="status" role="status"></p>
+
+  <section class="ranges">
+    <label>帧起 <input id="frame-start" type="number" min="0" step="1"></label>
+    <label>帧止 <input id="frame-end" type="number" min="0" step="1"></label>
+    <label>字节起 <input id="byte-start" type="number" min="0" step="1"></label>
+    <label>字节止 <input id="byte-end" type="number" min="0" step="1"></label>
+    <button id="reanalyze" type="button">重新分析</button>
+    <button id="clear-range" type="button">清除范围</button>
+    <button id="save-summary" type="button">保存摘要</button>
+    <button id="save-frame" type="button">保存当前帧</button>
+  </section>
+
+  <main>
+    <section class="stage">
+      <div id="summary" class="summary">打开一个 .264、.h264 或 .mp4 文件。</div>
+      <div class="toolbar">
+        <label>顺序
+          <select id="order">
+            <option value="stream">码流顺序</option>
+            <option value="display">显示顺序</option>
+          </select>
+        </label>
+        <label>过滤
+          <select id="filter">
+            <option value="all">全部</option>
+            <option value="I">仅 I</option>
+            <option value="P">仅 P</option>
+            <option value="B">仅 B</option>
+            <option value="IP">I+P</option>
+            <option value="key">仅关键帧</option>
+          </select>
+        </label>
+        <button id="first" type="button">第一帧</button>
+        <button id="prev" type="button">上一帧</button>
+        <button id="next" type="button">下一帧</button>
+        <button id="last" type="button">最后一帧</button>
+        <button id="prev-i" type="button">上一 I</button>
+        <button id="next-i" type="button">下一 I</button>
+        <button id="prev-p" type="button">上一 P</button>
+        <button id="next-p" type="button">下一 P</button>
+        <button id="prev-b" type="button">上一 B</button>
+        <button id="next-b" type="button">下一 B</button>
+        <button id="prev-key" type="button">上一关键帧</button>
+        <button id="next-key" type="button">下一关键帧</button>
+        <label>帧号 <input id="jump-frame" type="number" min="0" step="1"></label>
+        <button id="jump-frame-btn" type="button">跳到帧</button>
+        <label>偏移 <input id="jump-offset" type="number" min="0" step="1"></label>
+        <button id="jump-offset-btn" type="button">跳到偏移</button>
+      </div>
+      <div class="legend">
+        <span><i class="swatch i"></i>I</span>
+        <span><i class="swatch p"></i>P</span>
+        <span><i class="swatch b"></i>B</span>
+        <span id="chart-count"></span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="chart" width="800" height="160"></canvas>
+        <div id="tip" hidden></div>
+      </div>
+      <div class="split">
+        <article>
+          <h2>当前帧</h2>
+          <div id="frame-info" class="info">尚未选择帧。</div>
+        </article>
+        <article class="picture-panel">
+          <div class="row">
+            <h2>解码画面</h2>
+            <button type="button" data-component="yuv" class="on">YUV</button>
+            <button type="button" data-component="y">Y</button>
+            <button type="button" data-component="u">U</button>
+            <button type="button" data-component="v">V</button>
+            <button id="save-picture" type="button">保存画面</button>
+          </div>
+          <canvas id="picture"></canvas>
+        </article>
+      </div>
+    </section>
+    <aside>
+      <h2>语法</h2>
+      <div id="tree" class="tree">打开文件后显示 SPS、PPS 和片头。</div>
+    </aside>
+  </main>
+  <section class="hex-panel">
+    <h2>十六进制</h2>
+    <pre id="hex">打开文件后按偏移显示原始字节。</pre>
+  </section>
+  <script src="/app.js"></script>
+</body>
+</html>
